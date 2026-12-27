@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="2027搞钱合集30篇X爆帖打分阅读清单：重点推荐10篇、观望11篇、过滤9篇，附原文与中文翻译链接和建议细读顺序。">
+<link rel="icon" href="data:,">
+<title>2027搞钱合集 · 阅读清单</title>
+<style>
+  :root{
+    --paper:#F4F0E8; --card:#FFFDF8; --ink:#1D1B18; --muted:#6E675C;
+    --red:#7A2E2A; --red-soft:#F3E3DF; --yellow:#F2B705; --yellow-soft:#FBF0CE;
+    --line:#DDD3C2; --green:#3F6212; --green-soft:#E9EEDD; --grey-soft:#ECE7DC;
+    --serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{overflow-y:auto;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+    line-height:1.65;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:var(--red)}
+  .wrap{max-width:1060px;margin:0 auto;padding:28px 20px 64px}
+
+  /* 头版 */
+  .kicker{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--muted);border-bottom:2px solid var(--ink);padding-bottom:12px}
+  .kicker b{color:var(--red);letter-spacing:.12em}
+  h1{font-family:var(--serif);font-size:clamp(34px,6vw,56px);line-height:1.15;margin:22px 0 10px;font-weight:900}
+  h1 .hl{background:linear-gradient(transparent 62%,var(--yellow) 62%,var(--yellow) 92%,transparent 92%)}
+  .lede{font-size:16.5px;color:#3E392F;max-width:760px;margin:0 0 6px}
+  .source{font-size:13.5px;color:var(--muted)}
+  .source a{font-weight:600;text-decoration:none;border-bottom:1px solid var(--red);padding:6px 0;display:inline-block}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 8px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 14px;text-align:center}
+  .stat .n{font-family:var(--serif);font-size:34px;font-weight:900;line-height:1}
+  .stat .t{font-size:13px;color:var(--muted);margin-top:6px}
+  .stat.hot .n{color:var(--red)} .stat.mid .n{color:#92600A} .stat.low .n{color:#8A8172}
+  .rule{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:14px;color:#3E392F;margin-top:12px}
+  .rule b{color:var(--red)}
+  .rule .dim{color:var(--muted)}
+
+  /* 导航 */
+  nav.toc{position:sticky;top:0;z-index:20;background:rgba(244,240,232,.94);backdrop-filter:blur(8px);
+    margin:22px -20px 0;padding:10px 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    display:flex;gap:8px;flex-wrap:wrap}
+  nav.toc a{text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;border:1px solid var(--line);
+    background:var(--card);border-radius:999px;padding:8px 16px;min-height:38px;display:inline-flex;align-items:center}
+  nav.toc a:active{background:var(--yellow-soft)}
+
+  section{margin-top:44px;scroll-margin-top:76px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:18px}
+  .sec-head h2{font-family:var(--serif);font-size:clamp(24px,4vw,32px);margin:0;font-weight:900}
+  .sec-head .sub{color:var(--muted);font-size:14px}
+  .badge{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 12px;vertical-align:middle}
+  .badge.hot{background:var(--red);color:#FFF7EC}
+  .badge.mid{background:var(--yellow);color:#4A3800}
+  .badge.low{background:#D8D0BE;color:#5B5443}
+
+  /* 细读顺序 */
+  .path{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 14px;position:relative;text-decoration:none;color:var(--ink);display:block}
+  .step:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);z-index:2;color:var(--red);font-weight:900;font-size:18px}
+  .step .ord{font-size:12px;color:var(--muted);letter-spacing:.1em}
+  .step .no{font-family:var(--serif);font-size:30px;font-weight:900;color:var(--red);line-height:1.1}
+  .step .name{font-weight:700;font-size:15px;line-height:1.45;margin-top:4px}
+  .step .why{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.55}
+  .path-note{margin-top:14px;font-size:15px;background:var(--yellow-soft);border:1px solid #EAD9A0;border-radius:14px;padding:14px 18px}
+
+  /* 重点卡片 */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px;scroll-margin-top:84px}
+  .card .top{display:flex;align-items:flex-start;gap:14px}
+  .score{flex:none;width:62px;text-align:center;background:var(--red-soft);border-radius:14px;padding:8px 0 6px}
+  .score .v{font-family:var(--serif);font-size:28px;font-weight:900;color:var(--red);line-height:1}
+  .score .u{font-size:11px;color:var(--muted);margin-top:3px}
+  .card h3{font-family:var(--serif);font-size:20px;line-height:1.4;margin:2px 0 0;font-weight:900}
+  .card h3 .no{color:var(--red)}
+  .author{font-size:13.5px;color:var(--muted)}
+  .why{font-size:15px;color:#3E392F;margin:0;flex:1}
+  .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .links a{text-decoration:none;font-size:14px;font-weight:700;border-radius:999px;padding:9px 18px;min-height:40px;display:inline-flex;align-items:center}
+  .links a.orig{background:var(--ink);color:#FFF7EC}
+  .links a.trans{background:var(--card);color:var(--red);border:1.5px solid var(--red)}
+
+  /* 观望列表 */
+  .rows{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .row{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-bottom:1px solid #EDE6D6}
+  .row:last-child{border-bottom:none}
+  .row .sc{flex:none;width:46px;text-align:center;font-family:var(--serif);font-size:22px;font-weight:900;color:#92600A;background:var(--yellow-soft);border-radius:12px;padding:6px 0 4px;line-height:1.1}
+  .row .sc small{display:block;font-family:var(--sans);font-size:10.5px;color:var(--muted);font-weight:400}
+  .row .body{flex:1;min-width:0}
+  .row h3{margin:0;font-size:16.5px;line-height:1.45}
+  .row h3 .no{color:#92600A;font-family:var(--serif)}
+  .row .author{font-size:13px;color:var(--muted);margin-top:2px}
+  .row p{margin:3px 0 8px;font-size:14px;color:var(--muted)}
+  .row .links a{padding:7px 15px;min-height:36px;font-size:13.5px}
+
+  /* 过滤 */
+  .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .chip{background:var(--grey-soft);border:1px dashed #C4BAA2;border-radius:14px;padding:14px 16px;color:#5B5443}
+  .chip .t{font-weight:700;font-size:15px;color:#4A4436}
+  .chip .t .no{font-family:var(--serif)}
+  .chip .sc{float:right;font-family:var(--serif);font-weight:900;font-size:19px;color:#8A8172}
+  .chip .r{font-size:13.5px;margin-top:4px;clear:both}
+
+  /* 总结 / 提示词 */
+  .summary{background:var(--ink);color:#F3EDDF;border-radius:20px;padding:26px 24px}
+  .summary h2{font-family:var(--serif);margin:0 0 14px;font-size:26px;color:#FFF7EC}
+  .summary ol{margin:0;padding-left:22px;font-size:15.5px}
+  .summary li{margin:8px 0}
+  .summary b{color:var(--yellow)}
+  .prompt-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:16px}
+  .prompt-box h3{font-family:var(--serif);margin:0 0 10px;font-size:19px}
+  .fields{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+  .fields span{background:var(--red-soft);color:var(--red);font-size:13.5px;font-weight:600;border-radius:999px;padding:6px 14px}
+  .prompt-box ol{margin:0;padding-left:22px;font-size:15px;color:#3E392F}
+  .prompt-box li{margin:6px 0}
+  .warn{margin-top:14px;background:var(--yellow-soft);border-radius:12px;padding:12px 16px;font-size:14px;color:#5C4A08}
+  .copy-btn{margin-top:16px;background:var(--red);color:#FFF7EC;border:none;border-radius:999px;
+    font-size:15px;font-weight:700;padding:12px 26px;min-height:46px;cursor:pointer;font-family:var(--sans)}
+  .copy-btn:active{opacity:.85}
+  footer{margin-top:48px;border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;color:var(--muted)}
+  footer a{font-weight:600}
+
+  @media (max-width:820px){
+    .path{grid-template-columns:1fr}
+    .step:not(:last-child)::after{content:"↓";right:auto;left:30px;top:auto;bottom:-16px;transform:none}
+    .cards{grid-template-columns:1fr}
+    .chips{grid-template-columns:1fr 1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:480px){
+    .wrap{padding:20px 14px 56px}
+    nav.toc{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}
+    .chips{grid-template-columns:1fr}
+    .row{padding:14px}
+    .card{padding:16px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker"><b>阅读清单</b><span>30 篇 X 爆帖 · 逐篇打分</span><span>2026-12-27 整理</span></div>
+    <h1>2027 搞钱合集<br><span class="hl">先读这 10 篇</span></h1>
+    <p class="lede">把合集里的 30 篇按「适不适合现在动手」打了分：<strong>80 分以上重点推荐 10 篇</strong>，60–79 分观望 11 篇，60 分以下过滤 9 篇。重点与观望的 21 篇都附原文链接，有中文翻译的一并附上；过滤的 9 篇不保存正文，只留一句理由。</p>
+    <p class="source">来源：PamelaAI·H《2027年搞钱合集：30篇X爆帖》 <a href="https://x.com/i/article/2136501727247667201" target="_blank" rel="noopener">打开原合集 ↗</a></p>
+
+    <div class="stats">
+      <div class="stat"><div class="n">30</div><div class="t">合集总篇数</div></div>
+      <div class="stat hot"><div class="n">10</div><div class="t">重点推荐 · 80+</div></div>
+      <div class="stat mid"><div class="n">11</div><div class="t">观望 · 60–79</div></div>
+      <div class="stat low"><div class="n">9</div><div class="t">过滤 · 60 以下</div></div>
+    </div>
+    <div class="rule">
+      <b>评分表：</b>符合需求 30 / 省时 20 / 提升质量 20 / 上手难度 15 / 使用频率 15，满分 100。<br>
+      <span class="dim">评分口径结合实际：银行科技 PM、每晚 1–2 小时、月入 1000 副业目标、已有绘本 / 小工具 / 播客线、合规底线。分数高 = 现在就能用上，不等于原文写得最好。</span>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="本页目录">
+    <a href="#order">细读顺序</a>
+    <a href="#hot">重点推荐 10</a>
+    <a href="#mid">观望 11</a>
+    <a href="#low">过滤 9</a>
+    <a href="#summary">总结与提示词</a>
+  </nav>
+
+  <section id="order">
+    <div class="sec-head"><h2>建议细读顺序</h2><span class="sub">没时间全看，就按这 5 篇的顺序读</span></div>
+    <div class="path">
+      <a class="step" href="#p20"><div class="ord">第 1 篇 · 92 分</div><div class="no">20</div><div class="name">抖音小站全面拆解</div><div class="why">窗口到 12-30，眼前最急</div></a>
+      <a class="step" href="#p19"><div class="ord">第 2 篇 · 90 分</div><div class="no">19</div><div class="name">小红书起号保姆级教程</div><div class="why">绘本与小工具的主渠道</div></a>
+      <a class="step" href="#p10"><div class="ord">第 3 篇 · 88 分</div><div class="no">10</div><div class="name">一人软件年入 50 万美元 3 件事</div><div class="why">边上班边做软件的长期路线</div></a>
+      <a class="step" href="#p15"><div class="ord">第 4 篇 · 86 分</div><div class="no">15</div><div class="name">一人 + AI 做 App 公司选题法</div><div class="why">先验证有人付费再动手</div></a>
+      <a class="step" href="#p11"><div class="ord">第 5 篇 · 84 分</div><div class="no">11</div><div class="name">2027 人们怎么用 AI 赚钱</div><div class="why">卖结果，不卖 AI 本身</div></a>
+    </div>
+    <p class="path-note"><strong>一句话：</strong>先解决眼前的抖音小站和小红书渠道，再看一人软件的长期路线。</p>
+  </section>
+
+  <section id="hot">
+    <div class="sec-head"><h2>重点推荐</h2><span class="badge hot">80 分以上 · 10 篇</span><span class="sub">按分数从高到低</span></div>
+    <div class="cards">
+
+      <article class="card" id="p20">
+        <div class="top"><div class="score"><div class="v">92</div><div class="u">分</div></div>
+          <div><h3><span class="no">20</span> 抖音小站全面拆解</h3><div class="author">睿奇 Re7</div></div></div>
+        <p class="why">正在做捏花花 / 抓花花，扶持窗口到 12-30，直接相关，先读这篇对齐规则和打法。</p>
+        <div class="links"><a class="orig" href="https://x.com/Re7_AI/status/2135545420210466955" target="_blank" rel="noopener">读原文 ↗</a></div>
+      </article>
+
+      <article class="card" id="p19">
+        <div class="top"><div class="score"><div class="v">90</div><div class="u">分</div></div>
+          <div><h3><span class="no">19</span> 小红书起号保姆级教程</h3><div class="author">小晚不在</div></div></div>
+        <p class="why">绘本、花花送花的主渠道，从找对标到商业化的全流程都有，照着走一遍。</p>
+        <div class="links"><a class="orig" href="https://x.com/bbkirstry/status/2119430655390122208" target="_blank" rel="noopener">读原文 ↗</a></div>
+      </article>
+
+      <article class="card" id="p10">
+        <div class="top"><div class="score"><div class="v">88</div><div class="u">分</div></div>
+          <div><h3><span class="no">10</span> 一人软件年入 50 万美元 3 件事</h3><div class="author">Harry Zhang</div></div></div>
+        <p class="why">边上班边做软件，正是你走的路线；也提醒了获客渠道最难复制，别只盯着做产品。</p>
+        <div class="links"><a class="orig" href="https://x.com/yes_iam_harry/status/2134684640925667346" target="_blank" rel="noopener">读原文 ↗</a></div>
+      </article>
+
+      <article class="card" id="p15">
+        <div class="top"><div class="score"><div class="v">86</div><div class="u">分</div></div>
+          <div><h3><span class="no">15</span> 一人 + AI 做 App 公司选题法</h3><div class="author">Greg Isenberg</div></div></div>
+        <p class="why">找「有收入、低分、久未更新」的 App 看差评找机会，先验证付费再开发。</p>
+        <div class="links"><a class="orig" href="https://x.com/gregisenberg/status/2134031580272238781" target="_blank" rel="noopener">读原文 ↗</a></div>
+      </article>
+
+      <article class="card" id="p05">
+        <div class="top"><div class="score"><div class="v">85</div><div class="u">分</div></div>
+          <div><h3><span class="no">05</span> 我赚钱一直靠抄</h3><div class="author">周小鸟开窍</div></div></div>
+        <p class="why">已验证的路径先执行，和你换肤 / 复刻的打法一致——先抄通，再谈创新。</p>
+        <div class="links"><a class="orig" href="https://x.com/xiaoniaoziming/status/2100539160004014535" target="_blank" rel="noopener">读原文 ↗</a></div>
+      </article>
+
+      <article class="card" id="p11">
+        <div class="top"><div class="score"><div class="v">84</div><div class="u">分</div></div>
+          <div><h3><span class="no">11</span> 2027 人们怎么用 AI 赚钱</h3><div class="author">draven</div></div></div>
+        <p class="why">卖结果不卖 AI，赚钱的机会在「客户采用差距」里。有中文翻译，先读翻译版。</p>
+        <div class="links">
+          <a class="orig" href="https://x.com/dravenip/status/2134307388383453326" target="_blank" rel="noopener">读原文 ↗</a>
+          <a class="trans" href="https://x.com/boss_leo_liu/status/2134664878787060210" target="_blank" rel="noopener">中文翻译 ↗</a>
+        </div>
+      </article>
+
+      <article class="card" id="p12">
+        <div class="top"><div class="score"><div class="v">83</div><div class="u">分</div></div>
+          <div><h3><span class="no">12</span> AI 淘金热卖铲子 7 种生意</h3><div class="author">Parker</div></div></div>
+        <p class="why">零粉丝也能做的小工具 / 自动化生意，贴合垂类工具订阅这条线。</p>
+        <div class="links"><a class="orig" href="https://x.com/DotComParker/status/2132534797230829933" target="_blank" rel="noopener">读原文 ↗</a></div>
+      </article>
+
+      <article class="card" id="p30">
+        <div class="top"><div class="score"><div class="v">82</div><div class="u">分</div></div>
+          <div><h3><span class="no">30</span> 学什么都快到像作弊</h3><div class="author">msclz</div></div></div>
+        <p class="why">错误纠正的速度比投入小时数更重要，尽早拿给真实买家验证。有中文翻译。</p>
+        <div class="links">
+          <a class="orig" href="https://x.com/mscIzzz/status/2127138717294883261" target="_blank" rel="noopener">读原文 ↗</a>
+          <a class="trans" href="https://x.com/momoai_daily/status/2127667770653594102" target="_blank" rel="noopener">中文翻译 ↗</a>
+        </div>
+      </article>
+
+      <article class="card" id="p16">
+        <div class="top"><div class="score"><div class="v">81</div><div class="u">分</div></div>
+          <div><h3><span class="no">16</span> 产品出海选择比努力重要</h3><div class="author">良竹</div></div></div>
+        <p class="why">快速完成、用 Trends 找词、低成本建站——小步快跑验证选题的方法。</p>
+        <div class="links"><a class="orig" href="https://x.com/liangzhu_AI/status/2103402474677670352" target="_blank" rel="noopener">读原文 ↗</a></div>
+      </article>
+
+      <article class="card" id="p04">
+        <div class="top"><div class="score"><div class="v">80</div><div class="u">分</div></div>
+          <div><h3><span class="no">04</span> 跳出上班花钱死循环</h3><div class="author">Noah</div></div></div>
+        <p class="why">用 90 天解决一个卡点，别同时开太多线。有中文翻译。</p>
+        <div class="links">
+          <a class="orig" href="https://x.com/antibearthesis/status/2133609998731067408" target="_blank" rel="noopener">读原文 ↗</a>
+          <a class="trans" href="https://x.com/Hamburgerai/status/2134505409079922759" target="_blank" rel="noopener">中文翻译 ↗</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="mid">
+    <div class="sec-head"><h2>观望</h2><span class="badge mid">60–79 分 · 11 篇</span><span class="sub">有价值，但不是现在的第一优先级</span></div>
+    <div class="rows">
+
+      <div class="row"><div class="sc">78<small>分</small></div><div class="body">
+        <h3><span class="no">18</span> 软件吃掉世界，现在快饿死了</h3><div class="author">@awilkinson</div>
+        <p>冷水篇：提醒别只卖软件，要有自己的渠道。</p>
+        <div class="links"><a class="orig" href="https://x.com/awilkinson/status/2127434438682542350" target="_blank" rel="noopener">读原文 ↗</a></div>
+      </div></div>
+
+      <div class="row"><div class="sc">76<small>分</small></div><div class="body">
+        <h3><span class="no">01</span> 只需要富一次</h3><div class="author">@antibearthesis</div>
+        <p>自由月数、归零风险排查；美国税制部分需按国内情况调整。有中文翻译。</p>
+        <div class="links"><a class="orig" href="https://x.com/antibearthesis/status/2130369758831034744" target="_blank" rel="noopener">读原文 ↗</a><a class="trans" href="https://x.com/Hamburgerai/status/2130850737311850597" target="_blank" rel="noopener">中文翻译 ↗</a></div>
+      </div></div>
+
+      <div class="row"><div class="sc">75<small>分</small></div><div class="body">
+        <h3><span class="no">24</span> X 自媒体增长指南</h3><div class="author">@rwayne</div>
+        <p>万字长文，收益规则可能已经变了，读的时候注意时效。</p>
+        <div class="links"><a class="orig" href="https://x.com/rwayne/status/2097305709683884441" target="_blank" rel="noopener">读原文 ↗</a></div>
+      </div></div>
+
+      <div class="row"><div class="sc">74<small>分</small></div><div class="body">
+        <h3><span class="no">23</span> 没人认识你时怎么做 X</h3><div class="author">@MaximLevoshin</div>
+        <p>爆款靠少数帖子，第一行最重要。</p>
+        <div class="links"><a class="orig" href="https://x.com/MaximLevoshin/status/2134111191274328459" target="_blank" rel="noopener">读原文 ↗</a></div>
+      </div></div>
+
+      <div class="row"><div class="sc">72<small>分</small></div><div class="body">
+        <h3><span class="no">21</span> 红书单店虚拟资料年入 11 万</h3><div class="author">@DongQingAsk</div>
+        <p>旺季在暑假，类目有规则风险。</p>
+        <div class="links"><a class="orig" href="https://x.com/DongQingAsk/status/2117527351605207182" target="_blank" rel="noopener">读原文 ↗</a></div>
+      </div></div>
+
+      <div class="row"><div class="sc">70<small>分</small></div><div class="body">
+        <h3><span class="no">22</span> 闲鱼虚拟资料自动化</h3><div class="author">@DongQingAi</div>
+        <p>经营性卖家新规需要营业执照，先核规则再考虑。</p>
+        <div class="links"><a class="orig" href="https://x.com/DongQingAi/status/2100433090892173789" target="_blank" rel="noopener">读原文 ↗</a></div>
+      </div></div>
+
+      <div class="row"><div class="sc">68<small>分</small></div><div class="body">
+        <h3><span class="no">13</span> 最赚钱的 AI 生意是抓注意力</h3><div class="author">@thedankoe</div>
+        <p>个人 IP + AI，前提是真擅长。有中文翻译。</p>
+        <div class="links"><a class="orig" href="https://x.com/thedankoe/status/2117664712532123680" target="_blank" rel="noopener">读原文 ↗</a><a class="trans" href="https://x.com/leo_xiaolei/status/2117779253660201239" target="_blank" rel="noopener">中文翻译 ↗</a></div>
+      </div></div>
+
+      <div class="row"><div class="sc">66<small>分</small></div><div class="body">
+        <h3><span class="no">27</span> 大事正在发生</h3><div class="author">@mattshumer_</div>
+        <p>AI 提醒类：每天 1 小时真用 AI。</p>
+        <div class="links"><a class="orig" href="https://x.com/mattshumer_/status/2021256989876109403" target="_blank" rel="noopener">读原文 ↗</a></div>
+      </div></div>
+
+      <div class="row"><div class="sc">64<small>分</small></div><div class="body">
+        <h3><span class="no">28</span> FDE 岗位普通人怎么上车</h3><div class="author">@AdrianPunk115</div>
+        <p>与 PM + AI 方向相关，职业向参考。</p>
+        <div class="links"><a class="orig" href="https://x.com/AdrianPunk115/status/2083090241683128626" target="_blank" rel="noopener">读原文 ↗</a></div>
+      </div></div>
+
+      <div class="row"><div class="sc">62<small>分</small></div><div class="body">
+        <h3><span class="no">02</span> 用一天重启人生</h3><div class="author">@thedankoe</div>
+        <p>行动前读一读，不直接讲赚钱。有中文翻译。</p>
+        <div class="links"><a class="orig" href="https://x.com/thedankoe/status/2010751592346030461" target="_blank" rel="noopener">读原文 ↗</a><a class="trans" href="https://x.com/izhewv/status/2127253474681540929" target="_blank" rel="noopener">中文翻译 ↗</a></div>
+      </div></div>
+
+      <div class="row"><div class="sc">60<small>分</small></div><div class="body">
+        <h3><span class="no">25</span> 顶尖 1% 投资者怎么思考</h3><div class="author">@KobeissiLetter</div>
+        <p>仓位与预期，理财向。有中文翻译。</p>
+        <div class="links"><a class="orig" href="https://x.com/KobeissiLetter/status/2132142721993204221" target="_blank" rel="noopener">读原文 ↗</a><a class="trans" href="https://x.com/Hamburgerai/status/2132317097145598365" target="_blank" rel="noopener">中文翻译 ↗</a></div>
+      </div></div>
+
+    </div>
+  </section>
+
+  <section id="low">
+    <div class="sec-head"><h2>过滤</h2><span class="badge low">60 分以下 · 9 篇</span><span class="sub">不保存正文，只留一句理由</span></div>
+    <div class="chips">
+      <div class="chip"><span class="sc">58</span><div class="t"><span class="no">03</span> DAN KOE 迷茫</div><div class="r">含推广</div></div>
+      <div class="chip"><span class="sc">55</span><div class="t"><span class="no">06</span> 裸辞年入百万</div><div class="r">个案难复制</div></div>
+      <div class="chip"><span class="sc">55</span><div class="t"><span class="no">08</span> 博士退学副业 7 万</div><div class="r">未达观望线</div></div>
+      <div class="chip"><span class="sc">52</span><div class="t"><span class="no">07</span> 躺赚体系</div><div class="r">房产贷款背景，不适用</div></div>
+      <div class="chip"><span class="sc">50</span><div class="t"><span class="no">14</span> Claude 赚大钱</div><div class="r">工具推广，需甄别</div></div>
+      <div class="chip"><span class="sc">48</span><div class="t"><span class="no">17</span> 海外联盟营销</div><div class="r">要广告投入 + 合规问题</div></div>
+      <div class="chip"><span class="sc">45</span><div class="t"><span class="no">26</span> 投资书单</div><div class="r">未达观望线</div></div>
+      <div class="chip"><span class="sc">42</span><div class="t"><span class="no">29</span> 香港公司海外账户清单</div><div class="r">合规风险，银行员工慎碰</div></div>
+      <div class="chip"><span class="sc">40</span><div class="t"><span class="no">09</span> 杠杆 160 万到 1.2 亿又亏回</div><div class="r">反面案例</div></div>
+    </div>
+  </section>
+
+  <section id="summary">
+    <div class="summary">
+      <h2>总结：这 30 篇读完，就三件事</h2>
+      <ol>
+        <li><b>先渠道，后产品。</b>最高分两篇都是渠道（抖音小站 92、小红书 90），一人软件篇也说获客最难复制——手里的捏花花、绘本先解决「在哪卖、谁来看」。</li>
+        <li><b>抄已验证的，先验证付费。</b>「靠抄」85 分、选题法 86 分、卖铲子 83 分指向同一件事：找已经有人付钱的东西，小步做出来给真实买家验证，纠错速度比工时重要。</li>
+        <li><b>卖结果，不卖 AI。</b>84 分那篇的判断：机会在客户还没用上 AI 的差距里，交付的是结果不是工具本身。</li>
+      </ol>
+    </div>
+
+    <div class="prompt-box">
+      <h3>合集开头的提示词（要点）</h3>
+      <p style="margin:0;font-size:15px;color:#3E392F">原合集开头给了一个「让 AI 帮你选方向」的提示词框架。先填这 7 项：</p>
+      <div class="fields">
+        <span>年龄 · 城市 · 职业</span><span>技能经历</span><span>每周可投入小时</span><span>可亏资金</span>
+        <span>月收支</span><span>2027 目标</span><span>不碰事项</span>
+      </div>
+      <p style="margin:0 0 6px;font-size:15px;color:#3E392F">再让 AI 按这个顺序回答：</p>
+      <ol>
+        <li>先问最多 5 个问题，问清再答；</li>
+        <li>选 3 个适合的方向，注明对应文章编号、原因和还缺的条件；</li>
+        <li>再选 3 个诱人但不适合的，说明为什么不适合；</li>
+        <li>定主方向，拆成四季度计划 + 首月每周任务；</li>
+        <li>每个阶段给出止损标准；</li>
+        <li>最后给出优先细读的 5 篇。</li>
+      </ol>
+      <div class="warn">提醒：原文里的收入数字多为作者自述，不能当承诺；没写的不编造。投资、税务、平台规则都要自行核实最新版本。</div>
+      <button class="copy-btn" id="copyBtn" type="button">复制提示词模板</button>
+      <span id="copyMsg" style="margin-left:12px;font-size:14px;color:var(--green)" role="status"></span>
+    </div>
+  </section>
+
+  <footer>
+    来源合集：<a href="https://x.com/i/article/2136501727247667201" target="_blank" rel="noopener">PamelaAI·H《2027年搞钱合集：30篇X爆帖》</a>。
+    本页分数为结合个人情况的阅读优先级判断，原文与翻译版权归原作者，链接均指向 X 原帖。
+  </footer>
+</div>
+
+<script>
+(function(){
+  var tpl = [
+    "我想从《2027年搞钱合集》30篇文章里选适合我的方向，先给你我的情况：",
+    "- 年龄/城市/职业：",
+    "- 技能经历：",
+    "- 每周可投入小时：",
+    "- 可亏资金：",
+    "- 月收支：",
+    "- 2027目标：",
+    "- 不碰事项：",
+    "",
+    "请按这个顺序回答：",
+    "1. 先问我最多5个问题，问清再答；",
+    "2. 选3个适合我的方向，注明对应文章编号、原因和我还缺的条件；",
+    "3. 再选3个诱人但不适合我的方向，说明为什么不适合；",
+    "4. 定一个主方向，拆成四季度计划和首月每周任务；",
+    "5. 每个阶段给出止损标准；",
+    "6. 最后给出优先细读的5篇。",
+    "",
+    "注意：原文收入多为作者自述，不要当承诺；没写的不编造；投资、税务、平台规则提醒我自行核实。"
+  ].join("\n");
+  var btn = document.getElementById("copyBtn");
+  var msg = document.getElementById("copyMsg");
+  btn.addEventListener("click", function(){
+    function done(){ msg.textContent = "已复制，粘贴到任意 AI 对话里填空即可。"; }
+    function fail(){ msg.textContent = "复制失败，请长按上方要点手动抄录。"; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(tpl).then(done, fail);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = tpl; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy") ? done() : fail(); } catch(e){ fail(); }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
